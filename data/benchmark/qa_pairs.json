@@ -1,0 +1,14 @@
+[
+  {
+    "question": "What is the primary role of the Cross-Encoder in the hybrid retrieval pipeline?",
+    "ground_truth": "The Cross-Encoder acts as a reranker that scores candidate documents together with the query to produce an accurate relevance ranking."
+  },
+  {
+    "question": "How does the system prevent infinite query rewrite loops?",
+    "ground_truth": "The system enforces a maximum retry threshold via MAX_REWRITE_RETRIES, after which it routes to a fallback search."
+  },
+  {
+    "question": "What happens if a generated response fails the hallucination check?",
+    "ground_truth": "The trajectory is logged to the failure SQLite store, and the pipeline routes back to rewrite the query or retrieve alternative context."
+  }
+]

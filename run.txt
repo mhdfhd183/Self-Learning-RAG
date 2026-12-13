@@ -1,0 +1,27 @@
+# 1. Pull the model locally
+ollama pull qwen2.5:7b
+
+# 2. Add some documents
+mkdir -p data/raw
+echo "LangGraph is a library for orchestrating agentic workflows with cycles and state control." > data/raw/intro.txt
+
+# 3. Interactive CLI
+python main.py --mode chat
+
+# 4. Streamlit Interactive Dashboard
+streamlit run ui/app.py
+
+# 5. Run Offline RAGAS Benchmarking
+python main.py --mode evaluate
+
+# 6. Analyze Failure Traces & Run Dynamic Parameter Tuning
+python main.py --mode optimize
+
+
+tell me history of American presidents, what was their name, residence and what they use to do before politics. start from 1990 to 2026
+
+no web search:
+Based on your memory, what were the pre-political careers of Bill Clinton, Donald Trump, and Joe Biden?
+
+continue:
+https://aistudio.google.com/prompts/1IBCdHbnLURwSz2DS7FJ50GuryHfi_4n_
